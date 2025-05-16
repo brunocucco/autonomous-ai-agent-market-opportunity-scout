@@ -1,93 +1,73 @@
-# Autonomous AI Agent - Market Opportunity Scout
+# Autonomous AI Agent for Real-Time Market Opportunity Detection
 
 
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.com/bcucco/autonomous-ai-agent-market-opportunity-scout.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://gitlab.com/bcucco/autonomous-ai-agent-market-opportunity-scout/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
+## Overview
+This project implements an autonomous AI agent that scans real-time market data via APIs, identifies high-momentum stocks from gainers lists, parses financial news using LLM (LLaMA), and classifies opportunities using custom prompts. The agent outputs actionable investment signals and risk flags with full automation, serving as a front-end screener for forecasting pipelines. Integrated with Pushover app for on-the-fly mobile phone notifications.
 ***
 
-# Editing this README
+## Remarkable Results
+The results and statistics provided below were obtained with **no human intervation**. The only input to the code is the stock ticker list.
+- Real-time market analysis. Ranking system on Trend Score, derived from LLM sentiments on news, and a Momentum Score, based on up-to-date financial data.
+- Identify bull cycles based on up-to-date financial data and provides investment recommendations and rebalance opportunities.
+- Fully automated in --live mode. Runs until manually stopped.
+- Supports real-time mobile phone notifications via Pushover API.
+- Easialy integrated with any Ollama version.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+## Features
+- ✅ Real-time market analysis.
+- ✅ Full automation.
+- ✅ Mobile notifications via Pushover.
+- ✅ Easily extendable for other financial APIs.
+***
 
-## Suggestions for a good README
+## Installation 
+- Clone the repository:
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+`git clone https://gitlab.com/bcucco/autonomous-ai-agent-market-opportunity-scout.git`
 
-## Name
-Choose a self-explaining name for your project.
+`cd autonomous-ai-agent-market-opportunity-scout`
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+- Install dependencies:
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+`pip install -r requirements.txt`
+***
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## Quick Start
+- Set user variable:
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+```
+NUM_ARTICLES = Number of news to parse for each ticker.
+```
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+- PHASE 1 – Ticker Screening: Identify potentially explosive short-term stock opportunities.
+Pulls top gainers from market data using get_top_gainers(). Queries news headlines or summaries using your LLM-based function using ask_ollama(). Parses this response and classifies the opportunities. Saves info in a .json file.
+- PHASE 2 – Deep Analysis (LLM + Manual Context): Generate a more detailed summary and reasoning behind selected opportunities.
+For tickers flagged in Phase 1, it runs analyze() or summary() prompts through the LLM again. This time, the model gives deeper insight, such as a breakdown of technical indicators, sentiment or catalyst analysis from financial news and warnings or caveats to watch out for. Responses are saved separately and shown in a user-friendly way for final review.
+***
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## Outputs
+- `On-screen`: All the info described in Phase 2 above.
+- `scout_data/`: Folder containing all market data for each ticker.
+***
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+## Project structure
+```
+.
+├── scout.py                   # Main code
+├── README.md                       # This file
+├── requirements.txt                # Contains dependencies to be installed
+├── scout_data/                     # (Generated) Cached historical stock data
+├── LICENSE                         # Code's License Information
+```
+***
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+# License
+This project is protected under the terms impose on its license.
+See the [LICENSE](LICENSE) file for more details.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+![License](https://img.shields.io/badge/license-Custom-lightgrey.svg)
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## Author
+Code developed by B. Cucco.
+***
