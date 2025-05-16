@@ -1,0 +1,7 @@
+requests
+pandas
+beautifulsoup4
+tqdm
+yfinance
+openai
+ollama
