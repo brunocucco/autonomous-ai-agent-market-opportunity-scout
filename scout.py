@@ -143,14 +143,14 @@ def get_top_trending_tickers(limit=50):
     tickers = []
     table = soup.find("table")
     if table:
-        for row in table.find_all("tr")[1:]:  # Skip the header
+        for row in table.find_all("tr")[1:]:  
             cols = row.find_all("td")
             if cols:
                 symbol = cols[0].text.strip().upper()
                 if symbol.isalnum() and len(symbol) <= 6:
                     tickers.append(symbol)
 
-    tickers = list(dict.fromkeys(tickers))  # Remove duplicates
+    tickers = list(dict.fromkeys(tickers))  
     print(f"[INFO] Retrieved {len(tickers)} trending tickers from Yahoo.")
     return tickers[:limit]
 
@@ -160,6 +160,13 @@ except:
     pass    
 CACHE_FOLDER = "scout_data"
 os.makedirs(CACHE_FOLDER, exist_ok=True)
+
+def safe_convert(obj):
+    if isinstance(obj, (np.integer, np.floating)):
+        return obj.item()
+    if isinstance(obj, (pd.Timestamp, datetime)):
+        return obj.isoformat()
+    return str(obj)
 
 # === PHASE 1 ===
 analysis_data = []
@@ -191,21 +198,11 @@ for ticker in tickers:
 # === PHASE 2: Ranking ===
 print("\n[PHASE 2] Requesting ranking of top 5 trending opportunities...\n")
 
-# Convert any non-serializable types (like numpy.int64 or pandas timestamps)
-def safe_convert(obj):
-    if isinstance(obj, (np.integer, np.floating)):
-        return obj.item()
-    if isinstance(obj, (pd.Timestamp, datetime)):
-        return obj.isoformat()
-    return str(obj)
-
-# Sanitize data
 cleaned_data = []
 for entry in analysis_data:
     cleaned = {k: safe_convert(v) for k, v in entry.items()}
     cleaned_data.append(cleaned)
 
-# Format prompt
 prompt = f"""
 You are a short-term trading assistant. You will be given a list of stocks with recent performance metrics.
 
@@ -229,7 +226,6 @@ Here is the data:
 {json.dumps(cleaned_data, indent=2)}
 """
 
-# Run LLaMA prompt
 response = ollama.chat(
     model="llama3",
     messages=[
@@ -239,8 +235,7 @@ response = ollama.chat(
     stream=False,
 )
 
-# Clean leading/trailing noise and print
-print("\n📢 Final Recommendations:\n")
+print("\nFinal Recommendations:\n")
 print(response["message"]["content"].strip())
 
 
